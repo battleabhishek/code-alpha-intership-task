@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synthra Studio — Multimodal AI Workspace</title>
+  <meta name="description" content="Unified AI Studio featuring Prompt-to-Music Generation, Neural Language Translator, Real-Time Object Tracker, and an Intelligent FAQ Chatbot." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Studio Header & Tab Bar -->
+    <header class="studio-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect x="2" y="2" width="28" height="28" rx="8" stroke="currentColor" stroke-width="1.8" opacity="0.35"/>
+              <path d="M8 19V13M12.5 22V10M17 24V8M21.5 20V12M25 17V15" stroke="url(#brandGrad)" stroke-width="2.3" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="brandGrad" x1="8" y1="8" x2="25" y2="24" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#3B82F6"/>
+                  <stop offset="0.36" stop-color="#8B5CF6"/>
+                  <stop offset="0.7" stop-color="#D946EF"/>
+                  <stop offset="1" stop-color="#EC4899"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Synthra Studio</span>
+            <span class="brand-sub">Multimodal AI Suite</span>
+          </div>
+        </div>
+
+        <!-- Primary 4-Tab Navigation -->
+        <nav class="tab-nav" role="tablist" aria-label="AI Studio Tools">
+          <button
+            type="button"
+            class="tab-btn active"
+            id="tab-btn-music"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-music"
+            data-tab="music"
+          >
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18V5l12-2v13"/>
+              <circle cx="6" cy="18" r="3"/>
+              <circle cx="18" cy="16" r="3"/>
+            </svg>
+            <span class="tab-label">Music Gen</span>
+            <span class="tab-kbd">1</span>
+          </button>
+
+          <button
+            type="button"
+            class="tab-btn"
+            id="tab-btn-translator"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-translator"
+            data-tab="translator"
+            tabindex="-1"
+          >
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m5 8 6 6"/>
+              <path d="m4 14 6-6 2-3"/>
+              <path d="M2 5h12"/>
+              <path d="M7 2h1"/>
+              <path d="m22 22-5-10-5 10"/>
+              <path d="M14 18h6"/>
+            </svg>
+            <span class="tab-label">Translator</span>
+            <span class="tab-kbd">2</span>
+          </button>
+
+          <button
+            type="button"
+            class="tab-btn"
+            id="tab-btn-tracker"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-tracker"
+            data-tab="tracker"
+            tabindex="-1"
+          >
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+              <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+              <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+              <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 16v3M12 5v3M5 12h3M16 12h3"/>
+            </svg>
+            <span class="tab-label">Object Tracker</span>
+            <span class="tab-kbd">3</span>
+          </button>
+
+          <button
+            type="button"
+            class="tab-btn"
+            id="tab-btn-chatbot"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-chatbot"
+            data-tab="chatbot"
+            tabindex="-1"
+          >
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              <path d="M8 10h.01M12 10h.01M16 10h.01"/>
+            </svg>
+            <span class="tab-label">FAQ Chatbot</span>
+            <span class="tab-kbd">4</span>
+          </button>
+        </nav>
+
+        <!-- Header Right Utilities -->
+        <div class="header-actions">
+          <div class="engine-pill" title="All audio synthesis, translation, tracking, and FAQ matching run directly in your browser">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Client Engine Ready</span>
+          </div>
+          <button type="button" class="icon-btn" id="shortcuts-btn" title="Keyboard shortcuts" aria-label="Keyboard shortcuts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="20" height="12" rx="2"/>
+              <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="theme-toggle-btn" title="Toggle light/dark theme" aria-label="Toggle theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="studio-main">
+      <!-- ==================== TAB 1: AI MUSIC GENERATION ==================== -->
+      <section
+        id="panel-music"
+        class="tab-panel active"
+        role="tabpanel"
+        aria-labelledby="tab-btn-music"
+        data-accent="music"
+      >
+        <div class="panel-hero">
+          <div>
+            <span class="eyebrow eyebrow-music">Audio Synthesis · Prompt → Output</span>
+            <h1>AI Music Generation Studio</h1>
+            <p>Describe a mood, instrumentation, and tempo to synthesize multi-stem audio directly in the browser with live waveform analysis and WAV export.</p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-chip">
+              <span class="stat-label">Synth Engine</span>
+              <span class="stat-value">4-Stem WebAudio</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">Export Format</span>
+              <span class="stat-value">16-bit PCM WAV</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="music-grid">
+          <!-- Left: Prompt & Parameter Workbench -->
+          <div class="card music-composer">
+            <div class="card-header">
+              <h2>Prompt Composer</h2>
+              <button type="button" class="text-btn" id="music-clear-prompt">Clear</button>
+            </div>
+
+            <div class="field-group">
+              <label for="music-prompt" class="field-label">Music Prompt</label>
+              <textarea
+                id="music-prompt"
+                rows="4"
+                placeholder="Describe instruments, atmosphere, rhythm, and era... e.g. Atmospheric lo-fi synthwave with warm analog Rhodes chords, deep sub-bass, and nostalgic midnight rain groove"
+              ></textarea>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Quick Inspiration Presets</span>
+              <div class="chip-row" id="music-presets"></div>
+            </div>
+
+            <div class="field-group">
+              <label for="music-negative-prompt" class="field-label">Exclude / Negative Prompt <span class="muted">(optional)</span></label>
+              <input
+                type="text"
+                id="music-negative-prompt"
+                placeholder="e.g. harsh distortion, heavy metal, vocal chops"
+              />
+            </div>
+
+            <div class="controls-grid">
+              <div class="field-group">
+                <label for="music-genre" class="field-label">Genre</label>
+                <select id="music-genre">
+                  <option value="synthwave">Synthwave</option>
+                  <option value="lofi">Lo-Fi Chill</option>
+                  <option value="ambient">Ambient Cinematic</option>
+                  <option value="house">Electronic House</option>
+                  <option value="jazz">Jazz Fusion</option>
+                  <option value="orchestral">Orchestral Score</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="music-key" class="field-label">Key &amp; Scale</label>
+                <select id="music-key">
+                  <option value="D Dorian">D Dorian</option>
+                  <option value="C Minor">C Minor</option>
+                  <option value="F Major">F Major</option>
+                  <option value="A Minor">A Minor</option>
+                  <option value="G Mixolydian">G Mixolydian</option>
+                  <option value="E Pentatonic">E Pentatonic</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Mood</span>
+              <div class="pill-group" id="music-mood-group">
+                <button type="button" class="pill-btn active" data-mood="dreamy">Dreamy</button>
+                <button type="button" class="pill-btn" data-mood="energetic">Energetic</button>
+                <button type="button" class="pill-btn" data-mood="melancholic">Melancholic</button>
+                <button type="button" class="pill-btn" data-mood="epic">Epic</button>
+                <button type="button" class="pill-btn" data-mood="focus">Focus</button>
+              </div>
+            </div>
+
+            <div class="controls-grid">
+              <div class="field-group">
+                <div class="label-row">
+                  <label for="music-bpm" class="field-label">Tempo (BPM)</label>
+                  <span class="mono-val" id="music-bpm-val">104 BPM</span>
+                </div>
+                <input type="range" id="music-bpm" min="60" max="160" value="104" step="2" />
+              </div>
+
+              <div class="field-group">
+                <label for="music-duration" class="field-label">Duration</label>
+                <select id="music-duration">
+                  <option value="15">15 seconds</option>
+                  <option value="30" selected>30 seconds</option>
+                  <option value="45">45 seconds</option>
+                  <option value="60">60 seconds</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Arrangement Mode</span>
+              <div class="segmented-control" id="music-mode-group">
+                <button type="button" class="seg-btn active" data-mode="instrumental">Instrumental</button>
+                <button type="button" class="seg-btn" data-mode="lead">Melodic Lead Focus</button>
+              </div>
+            </div>
+
+            <button type="button" class="primary-btn btn-music" id="music-generate-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"/>
+              </svg>
+              <span>Generate Track Output</span>
+            </button>
+
+            <div class="gen-progress hidden" id="music-gen-progress">
+              <div class="progress-track">
+                <div class="progress-fill" id="music-gen-fill"></div>
+              </div>
+              <span class="progress-stage" id="music-gen-stage">Analyzing prompt semantics...</span>
+            </div>
+          </div>
+
+          <!-- Right: Generated Output Studio -->
+          <div class="music-studio">
+            <div class="card music-output-card" id="music-output-card">
+              <div class="output-top">
+                <canvas id="music-cover-canvas" width="112" height="112" class="cover-art" aria-label="Generated track cover art"></canvas>
+                <div class="output-meta-col">
+                  <div class="output-badge-row">
+                    <span class="status-tag tag-music">Output Ready</span>
+                    <span class="mono-tag" id="music-track-id">GEN-001</span>
+                  </div>
+                  <h2 id="music-track-title">Midnight Neon Drift</h2>
+                  <p class="track-prompt-echo" id="music-track-prompt"></p>
+                  <div class="tag-list" id="music-track-meta"></div>
+                </div>
+              </div>
+
+              <!-- Transport & Live Visualizer -->
+              <div class="player-box">
+                <div class="transport-row">
+                  <button type="button" class="play-circle-btn" id="music-play-btn" aria-label="Play or pause track">
+                    <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    <svg class="icon-pause hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+                  </button>
+
+                  <div class="waveform-wrap">
+                    <canvas id="music-waveform-canvas" width="640" height="96" title="Click anywhere on waveform to seek"></canvas>
+                    <div class="time-row">
+                      <span class="mono-val" id="music-timecode">00:00 / 00:30</span>
+                      <span class="muted">Click waveform to seek</span>
+                    </div>
+                  </div>
+
+                  <div class="transport-extras">
+                    <button type="button" class="icon-btn small" id="music-loop-btn" title="Toggle loop" aria-pressed="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m17 2 4 4-4 4"/>
+                        <path d="M3 11v-1a4 4 0 0 1 4-4h14"/>
+                        <path d="m7 22-4-4 4-4"/>
+                        <path d="M21 13v1a4 4 0 0 1-4 4H3"/>
+                      </svg>
+                    </button>
+                    <div class="volume-ctrl">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                      </svg>
+                      <input type="range" id="music-volume" min="0" max="1" step="0.02" value="0.8" aria-label="Master volume" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4-Stem Interactive Mixer -->
+              <div class="stems-section">
+                <div class="section-subhead">
+                  <h3>Live 4-Stem Mixer</h3>
+                  <span class="muted">Adjust stem balance in real time</span>
+                </div>
+                <div class="stems-grid" id="music-stems-grid">
+                  <div class="stem-card" data-stem="drums">
+                    <div class="stem-top">
+                      <span>Drums</span>
+                      <button type="button" class="stem-mute-btn" data-stem="drums">ON</button>
+                    </div>
+                    <input type="range" class="stem-slider" data-stem="drums" min="0" max="1" step="0.05" value="0.85" aria-label="Drums level" />
+                  </div>
+                  <div class="stem-card" data-stem="bass">
+                    <div class="stem-top">
+                      <span>Bass</span>
+                      <button type="button" class="stem-mute-btn" data-stem="bass">ON</button>
+                    </div>
+                    <input type="range" class="stem-slider" data-stem="bass" min="0" max="1" step="0.05" value="0.85" aria-label="Bass level" />
+                  </div>
+                  <div class="stem-card" data-stem="chords">
+                    <div class="stem-top">
+                      <span>Chords / Pad</span>
+                      <button type="button" class="stem-mute-btn" data-stem="chords">ON</button>
+                    </div>
+                    <input type="range" class="stem-slider" data-stem="chords" min="0" max="1" step="0.05" value="0.85" aria-label="Chords level" />
+                  </div>
+                  <div class="stem-card" data-stem="lead">
+                    <div class="stem-top">
+                      <span>Lead / Arp</span>
+                      <button type="button" class="stem-mute-btn" data-stem="lead">ON</button>
+                    </div>
+                    <input type="range" class="stem-slider" data-stem="lead" min="0" max="1" step="0.05" value="0.8" aria-label="Lead level" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Prompt Analysis & Arrangement Breakdown -->
+              <div class="analysis-row">
+                <div class="analysis-block">
+                  <span class="field-label">Synthesized Harmony</span>
+                  <div class="chord-pills" id="music-chords-badge"></div>
+                </div>
+                <div class="analysis-block">
+                  <span class="field-label">Arrangement Structure</span>
+                  <div class="structure-bar" id="music-structure-bar"></div>
+                </div>
+              </div>
+
+              <div class="output-actions">
+                <button type="button" class="secondary-btn" id="music-export-wav">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  Export WAV Audio
+                </button>
+                <button type="button" class="ghost-btn" id="music-copy-spec">Copy Prompt JSON</button>
+              </div>
+            </div>
+
+            <!-- Generation History Queue -->
+            <div class="card">
+              <div class="card-header">
+                <h3>Generated Output History</h3>
+                <span class="muted" id="music-history-count">2 tracks</span>
+              </div>
+              <div class="history-list" id="music-history-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: LANGUAGE TRANSLATOR ==================== -->
+      <section
+        id="panel-translator"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-btn-translator"
+        data-accent="translator"
+        hidden
+      >
+        <div class="panel-hero">
+          <div>
+            <span class="eyebrow eyebrow-translator">Multilingual Studio · Neural MT</span>
+            <h1>AI Language Translator</h1>
+            <p>Instant translation across 11 languages with register adaptation, phonetic romanization, word-by-word glossary inspection, and speech synthesis.</p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-chip">
+              <span class="stat-label">Languages</span>
+              <span class="stat-value">11 Scripts</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">Speech</span>
+              <span class="stat-value">Web TTS &amp; Mic</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card translator-toolbar">
+          <div class="lang-selectors">
+            <div class="lang-select-wrap">
+              <label for="trans-source-lang" class="sr-only">Source Language</label>
+              <select id="trans-source-lang">
+                <option value="auto" selected>Auto-Detect</option>
+                <option value="en">English</option>
+                <option value="es">Spanish (Español)</option>
+                <option value="fr">French (Français)</option>
+                <option value="de">German (Deutsch)</option>
+                <option value="hi">Hindi (हिन्दी)</option>
+                <option value="ja">Japanese (日本語)</option>
+                <option value="ko">Korean (한국어)</option>
+                <option value="ar">Arabic (العربية)</option>
+                <option value="pt">Portuguese (Português)</option>
+                <option value="it">Italian (Italiano)</option>
+                <option value="zh">Chinese (中文)</option>
+              </select>
+            </div>
+
+            <button type="button" class="swap-btn" id="trans-swap-btn" title="Swap languages" aria-label="Swap source and target languages">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 3 4 7l4 4"/>
+                <path d="M4 7h16"/>
+                <path d="m16 21 4-4-4-4"/>
+                <path d="M20 17H4"/>
+              </svg>
+            </button>
+
+            <div class="lang-select-wrap">
+              <label for="trans-target-lang" class="sr-only">Target Language</label>
+              <select id="trans-target-lang">
+                <option value="en">English</option>
+                <option value="es" selected>Spanish (Español)</option>
+                <option value="fr">French (Français)</option>
+                <option value="de">German (Deutsch)</option>
+                <option value="hi">Hindi (हिन्दी)</option>
+                <option value="ja">Japanese (日本語)</option>
+                <option value="ko">Korean (한국어)</option>
+                <option value="ar">Arabic (العربية)</option>
+                <option value="pt">Portuguese (Português)</option>
+                <option value="it">Italian (Italiano)</option>
+                <option value="zh">Chinese (中文)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="tone-bar">
+            <span class="field-label inline">Tone:</span>
+            <div class="pill-group" id="trans-tone-group">
+              <button type="button" class="pill-btn active" data-tone="natural">Natural</button>
+              <button type="button" class="pill-btn" data-tone="formal">Formal</button>
+              <button type="button" class="pill-btn" data-tone="casual">Casual</button>
+              <button type="button" class="pill-btn" data-tone="technical">Technical</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sample-strip">
+          <span class="field-label inline">Quick Phrases:</span>
+          <div class="chip-row" id="trans-samples"></div>
+        </div>
+
+        <!-- Split Translation Panes -->
+        <div class="translator-panes">
+          <div class="card pane-card">
+            <div class="pane-head">
+              <span class="status-tag tag-translator" id="trans-detected-badge">Detected: English</span>
+              <div class="pane-head-actions">
+                <button type="button" class="icon-btn small" id="trans-mic-btn" title="Voice input (Speech Recognition)" aria-label="Voice input">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    <line x1="12" y1="19" x2="12" y2="22"/>
+                  </svg>
+                </button>
+                <button type="button" class="icon-btn small" id="trans-speak-source-btn" title="Listen to source text" aria-label="Speak source text">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  </svg>
+                </button>
+                <button type="button" class="text-btn" id="trans-clear-btn">Clear</button>
+              </div>
+            </div>
+            <label for="trans-source-input" class="sr-only">Text to translate</label>
+            <textarea
+              id="trans-source-input"
+              class="trans-textarea"
+              maxlength="2000"
+              placeholder="Type or paste text to translate..."
+            >Hello! Can you recommend a great local coffee shop near the museum?</textarea>
+            <div class="pane-foot">
+              <span class="mono-val" id="trans-char-count">67 / 2000 chars · 12 words</span>
+              <span class="muted">Instant translation</span>
+            </div>
+          </div>
+
+          <div class="card pane-card output-pane">
+            <div class="pane-head">
+              <span class="status-tag tag-translator" id="trans-engine-badge">Phrase &amp; Lexicon Engine · Ready</span>
+              <div class="pane-head-actions">
+                <button type="button" class="ghost-btn compact" id="trans-speed-btn" title="Toggle speech rate">1.0x</button>
+                <button type="button" class="icon-btn small" id="trans-speak-target-btn" title="Listen to translation" aria-label="Speak translation">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                  </svg>
+                </button>
+                <button type="button" class="icon-btn small" id="trans-save-btn" title="Save to phrasebook" aria-label="Save translation">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                  </svg>
+                </button>
+                <button type="button" class="secondary-btn compact" id="trans-copy-btn">Copy</button>
+              </div>
+            </div>
+
+            <div class="trans-output-box" id="trans-target-output" aria-live="polite"></div>
+            <div class="trans-romanization" id="trans-transliteration"></div>
+            <div class="trans-alt-box hidden" id="trans-alt-box">
+              <span class="field-label">Alternate Phrasing:</span>
+              <span id="trans-alt-text"></span>
+            </div>
+
+            <div class="pane-foot">
+              <button type="button" class="text-btn" id="trans-alt-btn">Show alternate phrasing</button>
+              <span class="mono-val" id="trans-latency-badge">Match: Curated</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Utilities: Word Breakdown + Phrasebook -->
+        <div class="translator-bottom-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>Word-by-Word Breakdown</h3>
+              <span class="muted">Hover or inspect lexical tokens</span>
+            </div>
+            <div class="glossary-grid" id="trans-glossary-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>History &amp; Saved Phrasebook</h3>
+              <div class="inline-tabs">
+                <button type="button" class="mini-tab active" id="trans-filter-all">All</button>
+                <button type="button" class="mini-tab" id="trans-filter-saved">Saved</button>
+                <button type="button" class="text-btn" id="trans-clear-history">Clear</button>
+              </div>
+            </div>
+            <div class="history-list" id="trans-history-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: OBJECT TRACKER ==================== -->
+      <section
+        id="panel-tracker"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-btn-tracker"
+        data-accent="tracker"
+        hidden
+      >
+        <div class="panel-hero">
+          <div>
+            <span class="eyebrow eyebrow-tracker">Computer Vision · Multi-Object HUD</span>
+            <h1>Real-Time Object Tracker</h1>
+            <p>Track dynamic targets across simulated CV scenes, live webcam feeds, or uploaded media with bounding boxes, motion trails, target locking, and geofence alerts.</p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-chip">
+              <span class="stat-label">Pipeline</span>
+              <span class="stat-value" id="tracker-fps-badge">30 FPS · 0 Targets</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">Target Lock</span>
+              <span class="stat-value" id="tracker-lock-stat">Unlocked</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Source & Stream Controls -->
+        <div class="card tracker-toolbar">
+          <div class="feed-buttons" id="tracker-feed-group">
+            <button type="button" class="pill-btn active" data-feed="traffic">Urban Traffic</button>
+            <button type="button" class="pill-btn" data-feed="warehouse">Warehouse Robotics</button>
+            <button type="button" class="pill-btn" data-feed="wildlife">Wildlife Aerial</button>
+            <button type="button" class="pill-btn" data-feed="webcam">Live Webcam</button>
+            <button type="button" class="pill-btn" data-feed="upload">Upload Image/Video</button>
+          </div>
+          <input type="file" id="tracker-file-input" accept="image/*,video/*" hidden />
+
+          <div class="tracker-stream-actions">
+            <button type="button" class="secondary-btn compact" id="tracker-play-btn">Pause Feed</button>
+            <button type="button" class="ghost-btn compact" id="tracker-reset-btn">Reset IDs</button>
+            <button type="button" class="ghost-btn compact" id="tracker-snapshot-btn">Export PNG</button>
+          </div>
+        </div>
+
+        <!-- Viewport + Telemetry Sidebar -->
+        <div class="tracker-grid">
+          <div class="card viewport-card">
+            <div class="viewport-stage">
+              <canvas id="tracker-canvas" width="960" height="540"></canvas>
+              <video id="tracker-video" playsinline muted class="hidden"></video>
+
+              <!-- Upload Prompt Overlay -->
+              <div class="upload-overlay hidden" id="tracker-upload-overlay">
+                <div class="upload-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="40" height="40">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                  <h3>Upload an Image or Video</h3>
+                  <p>Detect motion blobs in video or contrast regions in photos using client-side computer vision.</p>
+                  <button type="button" class="primary-btn btn-tracker" id="tracker-choose-file-btn">Choose File</button>
+                </div>
+              </div>
+
+              <!-- Locked Target Banner -->
+              <div class="locked-banner hidden" id="tracker-locked-banner">
+                <span class="pulse-dot emerald"></span>
+                <span id="tracker-locked-info">LOCKED #01</span>
+                <button type="button" class="text-btn" id="tracker-unlock-btn">Unlock</button>
+              </div>
+            </div>
+            <div class="viewport-footer">
+              <span class="muted">Tip: Click any bounding box inside the viewport (or row in the table) to lock onto a target.</span>
+              <span class="mono-val" id="tracker-mode-caption">Mode: Synthetic Multi-Object Simulation</span>
+            </div>
+          </div>
+
+          <!-- Right Telemetry Panel -->
+          <div class="tracker-sidebar">
+            <div class="card">
+              <div class="card-header">
+                <h3>Detection Controls</h3>
+                <span class="mono-val" id="tracker-conf-val">55%</span>
+              </div>
+
+              <div class="field-group">
+                <label for="tracker-conf-slider" class="field-label">Confidence Threshold</label>
+                <input type="range" id="tracker-conf-slider" min="30" max="95" value="55" step="5" />
+              </div>
+
+              <div class="toggle-grid">
+                <label class="switch-row">
+                  <input type="checkbox" id="tracker-toggle-boxes" checked />
+                  <span>Bounding Boxes</span>
+                </label>
+                <label class="switch-row">
+                  <input type="checkbox" id="tracker-toggle-trails" checked />
+                  <span>Motion Trails</span>
+                </label>
+                <label class="switch-row">
+                  <input type="checkbox" id="tracker-toggle-labels" checked />
+                  <span>ID &amp; Score Labels</span>
+                </label>
+                <label class="switch-row">
+                  <input type="checkbox" id="tracker-toggle-roi" checked />
+                  <span>ROI Alert Zone</span>
+                </label>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Class Filters</span>
+                <div class="chip-row" id="tracker-class-filters"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Tracked Objects</h3>
+                <span class="muted">Click row to lock</span>
+              </div>
+              <div class="table-wrap">
+                <table class="telemetry-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Class</th>
+                      <th>Conf</th>
+                      <th>Speed</th>
+                      <th>Zone</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tracker-objects-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Activity &amp; ROI Alerts</h3>
+                <span class="muted">Rolling density</span>
+              </div>
+              <canvas id="tracker-chart-canvas" width="320" height="64" class="sparkline-canvas"></canvas>
+              <div class="alert-log" id="tracker-alert-log"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: FAQ CHATBOT ==================== -->
+      <section
+        id="panel-chatbot"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-btn-chatbot"
+        data-accent="chatbot"
+        hidden
+      >
+        <div class="panel-hero">
+          <div>
+            <span class="eyebrow eyebrow-chatbot">Knowledge Base · Conversational Help</span>
+            <h1>Intelligent FAQ Chatbot</h1>
+            <p>Browse structured answers or chat with Synthra Assistant to troubleshoot features, explore shortcuts, and jump straight to any AI studio tab.</p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-chip">
+              <span class="stat-label">Knowledge Base</span>
+              <span class="stat-value" id="faq-count-stat">14 Articles</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">Deep Links</span>
+              <span class="stat-value">Tab-Aware</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chatbot-grid">
+          <!-- Left: Searchable FAQ Knowledge Base -->
+          <div class="card chat-kb-panel">
+            <div class="card-header">
+              <h2>FAQ Directory</h2>
+              <span class="muted">Click "Ask Bot" to discuss</span>
+            </div>
+
+            <div class="field-group">
+              <label for="faq-search-input" class="sr-only">Search FAQ questions</label>
+              <input type="search" id="faq-search-input" placeholder="Search FAQs (WAV, webcam, Hindi, keys)..." />
+            </div>
+
+            <div class="chip-row" id="faq-category-pills">
+              <button type="button" class="pill-btn active" data-cat="all">All</button>
+              <button type="button" class="pill-btn" data-cat="music">Music AI</button>
+              <button type="button" class="pill-btn" data-cat="translator">Translator</button>
+              <button type="button" class="pill-btn" data-cat="tracker">Object Tracker</button>
+              <button type="button" class="pill-btn" data-cat="general">Privacy &amp; Tips</button>
+            </div>
+
+            <div class="faq-accordion" id="faq-list"></div>
+          </div>
+
+          <!-- Right: Live Conversational Chatbot -->
+          <div class="card chat-main-panel">
+            <div class="chat-header">
+              <div class="bot-identity">
+                <div class="bot-avatar" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 8V4H8"/>
+                    <rect width="16" height="12" x="4" y="8" rx="2"/>
+                    <path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Synthra Assistant</h3>
+                  <span class="bot-status"><span class="pulse-dot indigo"></span> Online · Instant FAQ Retrieval</span>
+                </div>
+              </div>
+              <div class="chat-header-actions">
+                <button type="button" class="ghost-btn compact" id="chat-export-btn">Export .txt</button>
+                <button type="button" class="text-btn" id="chat-clear-btn">Reset</button>
+              </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+
+            <div class="chat-suggestions-bar">
+              <span class="muted small-label">Suggested:</span>
+              <div class="chip-row" id="chat-suggestions"></div>
+            </div>
+
+            <form class="chat-input-form" id="chat-form">
+              <label for="chat-input" class="sr-only">Ask a question</label>
+              <input
+                type="text"
+                id="chat-input"
+                placeholder="Ask anything about Music Gen, Translator, Object Tracker, privacy, or shortcuts..."
+                autocomplete="off"
+              />
+              <button type="submit" class="primary-btn btn-chatbot" id="chat-send-btn">
+                <span>Send</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16">
+                  <line x1="22" y1="2" x2="11" y2="13"/>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="studio-footer">
+      <span>Synthra Multimodal AI Studio · All 4 modules run interactively in-browser</span>
+      <span>Shortcuts: Keys <code>1</code>–<code>4</code> switch tabs · <code>?</code> opens shortcuts</span>
+    </footer>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div class="modal-backdrop hidden" id="shortcuts-modal" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 id="shortcuts-title">Keyboard Shortcuts</h3>
+        <button type="button" class="text-btn" id="shortcuts-close-btn">Close</button>
+      </div>
+      <ul class="shortcut-list">
+        <li><span>Switch to Music Generation</span> <kbd>1</kbd></li>
+        <li><span>Switch to Language Translator</span> <kbd>2</kbd></li>
+        <li><span>Switch to Object Tracker</span> <kbd>3</kbd></li>
+        <li><span>Switch to FAQ Chatbot</span> <kbd>4</kbd></li>
+        <li><span>Play / Pause Music (in Music tab)</span> <kbd>Space</kbd></li>
+        <li><span>Toggle This Help Modal</span> <kbd>?</kbd></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts loaded via standard defer tags so file:// and http:// both work without CORS issues -->
+  <script defer src="js/app.js"></script>
+  <script defer src="js/music.js"></script>
+  <script defer src="js/translator.js"></script>
+  <script defer src="js/tracker.js"></script>
+  <script defer src="js/chatbot.js"></script>
+</body>
+</html>
